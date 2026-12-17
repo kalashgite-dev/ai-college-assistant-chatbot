@@ -3,8 +3,8 @@ name: Publish project snapshot
 on:
   workflow_dispatch:
     inputs:
-      archive_b64:
-        description: Base64 project archive
+      archive_url:
+        description: Project archive URL
         required: true
         type: string
 
@@ -19,16 +19,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Unpack and commit project
+      - name: Download and unpack project
         env:
-          ARCHIVE_B64: ${{ inputs.archive_b64 }}
+          ARCHIVE_URL: ${{ inputs.archive_url }}
         run: |
           set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 "$ARCHIVE_URL" -o /tmp/project-snapshot.tar.gz
+          echo "50066a57311608f42f7c3f88f5e8dd1e47b1ad17b539c403c322b3c0aed91b2e  /tmp/project-snapshot.tar.gz" | sha256sum -c -
           python3 - <<'PY'
-          import base64, io, os, pathlib, tarfile
-          raw = base64.b64decode(os.environ["ARCHIVE_B64"])
+          import pathlib, tarfile
           root = pathlib.Path.cwd().resolve()
-          with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tf:
+          with tarfile.open("/tmp/project-snapshot.tar.gz", mode="r:gz") as tf:
               for member in tf.getmembers():
                   if not member.isfile():
                       continue
@@ -42,8 +43,13 @@ jobs:
           if wf.exists():
               wf.unlink()
           PY
+
+      - name: Commit and push snapshot
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git diff --cached --quiet && { echo "No changes to commit"; exit 0; }
           git commit -m "Add AI College Assistant Chatbot project"
           git push origin HEAD:main
