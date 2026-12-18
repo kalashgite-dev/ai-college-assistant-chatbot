@@ -1,8 +1,16 @@
-# AI-Powered College Assistant Chatbot
+# Campusly — AI-Powered College Assistant Chatbot
 
-A Retrieval-Augmented Generation (RAG) chatbot that answers questions from college PDFs, notices, syllabus documents and FAQs — with source citations (document + page).
+**Campusly** is a Retrieval-Augmented Generation (RAG) chatbot that answers student questions from college PDFs, notices, syllabus documents and FAQs — with source citations (document + page).
 
 **Author:** Kalash Gite · © 2026 Kalash Gite. All rights reserved.
+
+## Screenshots
+
+| Assistant welcome | Answer with sources |
+| --- | --- |
+| ![Campusly welcome screen](docs/screenshots/assistant-welcome.jpg) | ![Campusly answer with source cards](docs/screenshots/assistant-chat.jpg) |
+
+![Knowledge Base page](docs/screenshots/knowledge-base.jpg)
 
 ## What it does
 
