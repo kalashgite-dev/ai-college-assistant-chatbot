@@ -8,9 +8,9 @@
 
 | Assistant welcome | Answer with sources |
 | --- | --- |
-| ![Campusly welcome screen](docs/screenshots/assistant-welcome.jpg) | ![Campusly answer with source cards](docs/screenshots/assistant-chat.jpg) |
+| ![Campusly welcome screen](docs/screenshots/assistant-welcome.webp) | ![Campusly answer with source cards](docs/screenshots/assistant-chat.webp) |
 
-![Knowledge Base page](docs/screenshots/knowledge-base.jpg)
+![Knowledge Base page](docs/screenshots/knowledge-base.webp)
 
 ## What it does
 
