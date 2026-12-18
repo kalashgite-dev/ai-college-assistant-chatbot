@@ -57,10 +57,10 @@ export default function ChatClient() {
   }, []);
 
   useEffect(() => {
-    let id = localStorage.getItem("college-chat-session");
+    let id = localStorage.getItem("campusly-chat-session");
     if (!id) {
       id = crypto.randomUUID();
-      localStorage.setItem("college-chat-session", id);
+      localStorage.setItem("campusly-chat-session", id);
     }
     setSessionId(id);
     fetch(`/api/chat?sessionId=${id}`)
@@ -146,7 +146,7 @@ export default function ChatClient() {
               <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-2xl text-white shadow-lg">
                 🎓
               </div>
-              <h2 className="text-lg font-semibold">Hi! I&apos;m your AI College Assistant</h2>
+              <h2 className="text-lg font-semibold">Hi! I&apos;m Campusly, your AI college assistant</h2>
               <p className="mt-1 text-sm text-slate-500">
                 I answer from official PDFs, notices, syllabus documents and FAQs — and always show my sources.
               </p>

@@ -19,8 +19,8 @@ export function SiteHeader() {
             🎓
           </span>
           <span className="leading-tight">
-            <span className="block text-sm font-semibold text-slate-900">AI College Assistant</span>
-            <span className="block text-[11px] text-slate-500">RAG chatbot · by Kalash Gite</span>
+            <span className="block text-sm font-semibold text-slate-900">Campusly</span>
+            <span className="block text-[11px] text-slate-500">AI college assistant · by Kalash Gite</span>
           </span>
         </Link>
         <nav className="flex items-center gap-1 text-sm">

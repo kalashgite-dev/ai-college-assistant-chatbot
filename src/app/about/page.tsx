@@ -1,5 +1,5 @@
 // © Kalash Gite. All rights reserved.
-export const metadata = { title: "How it works | AI College Assistant" };
+export const metadata = { title: "How it works | Campusly" };
 
 const STEPS = [
   ["1. Ingest", "PDFs, notices, syllabus files and FAQs are parsed page-by-page (PDF.js) and cleaned."],
@@ -15,7 +15,7 @@ const STACK = ["Next.js (App Router)", "TypeScript", "PostgreSQL", "Drizzle ORM"
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-bold">How the AI College Assistant works</h1>
+      <h1 className="text-2xl font-bold">How Campusly works</h1>
       <p className="mt-2 text-sm text-slate-600">
         A Retrieval-Augmented Generation (RAG) application that answers student questions strictly from official college
         content, and shows exactly which document and page each answer came from.

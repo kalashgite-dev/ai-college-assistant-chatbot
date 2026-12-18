@@ -5,9 +5,9 @@ import { SiteFooter, SiteHeader } from "@/components/Site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI College Assistant | by Kalash Gite",
+  title: "Campusly — AI College Assistant | by Kalash Gite",
   description:
-    "RAG-powered chatbot that answers questions from college PDFs, notices, syllabus documents and FAQs. © Kalash Gite. All rights reserved.",
+    "Campusly is a RAG-powered chatbot that answers questions from college PDFs, notices, syllabus documents and FAQs. © Kalash Gite. All rights reserved.",
   authors: [{ name: "Kalash Gite" }],
   creator: "Kalash Gite",
   other: { copyright: "© Kalash Gite. All rights reserved." },
